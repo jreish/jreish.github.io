@@ -1,0 +1,6 @@
+{{ define "main" }}
+<section class="wrap page-top">
+  <h1 class="display">{{ .Title }}</h1>
+  <ol class="post-list">{{ range .Pages }}{{ partial "post-row.html" . }}{{ end }}</ol>
+</section>
+{{ end }}

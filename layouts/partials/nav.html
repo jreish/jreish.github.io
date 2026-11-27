@@ -1,0 +1,15 @@
+{{ $here := "" }}
+{{ if eq .Section "posts" }}{{ $here = "posts" }}{{ end }}
+{{ if eq .Params.layout "about" }}{{ $here = "about" }}{{ end }}
+{{ if eq .Params.layout "personal" }}{{ $here = "personal" }}{{ end }}
+<header class="site-header">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="brand" href="{{ "/" | relURL }}">{{ site.Params.name }}</a>
+    <div class="nav-links">
+      <a href="{{ "posts/" | relURL }}"{{ if eq $here "posts" }} aria-current="page"{{ end }}>Posts</a>
+      <a href="{{ "about/" | relURL }}"{{ if eq $here "about" }} aria-current="page"{{ end }}>About</a>
+      <a href="{{ "personal/" | relURL }}"{{ if eq $here "personal" }} aria-current="page"{{ end }}>Personal</a>
+      <a class="pill" href="{{ site.Params.resume | relURL }}" download>Resume ↓</a>
+    </div>
+  </nav>
+</header>

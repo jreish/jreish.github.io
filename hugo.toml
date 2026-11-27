@@ -1,0 +1,28 @@
+# ─────────────────────────────────────────────────────────────
+#  Site settings. Edit the values in quotes; leave the rest.
+# ─────────────────────────────────────────────────────────────
+
+baseURL = "https://example.github.io/"   # set automatically when GitHub publishes
+languageCode = "en-us"
+title = "[Your Name]"
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  name        = "[Your Name]"
+  description = "Macro and markets research by [Your Name]: charts and short write-ups on rates, inflation and the economy."
+  kicker      = "Macro & markets research · [City]"
+  headline    = ["Macro,", "made", "visible."]      # one line per item
+  intro       = "I'm [Your Name]. I turn macro data into charts that make an argument — on [rates, inflation, FX, central banks]. I'm looking for a research role in macro finance."
+
+  email          = "you@email.com"
+  linkedin       = "https://www.linkedin.com/in/your-profile"
+  resume         = "resume.pdf"                  # put the file in static/
+  resumeUpdated  = "[Month YYYY]"
+
+  accent = "#2052BB"                              # links, dates and buttons
+
+[markup.goldmark.renderer]
+  unsafe = true   # lets you paste embed code (e.g. an interactive chart) into a post
+
+[outputs]
+  home = ["HTML", "RSS"]

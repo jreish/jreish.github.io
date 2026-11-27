@@ -1,0 +1,10 @@
+{{ $hasImg := false }}{{ with .Params.image }}{{ $hasImg = true }}{{ end }}
+<article class="featured{{ if not $hasImg }} featured--text{{ end }}">
+  {{ if $hasImg }}<a class="featured-media" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "post-image.html" (dict "page" . "class" "featured-img") }}</a>{{ end }}
+  <div class="featured-body">
+    <span class="mono accent">Latest · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time></span>
+    <a class="featured-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+    <a class="mono" href="{{ .RelPermalink }}">Read post →</a>
+  </div>
+</article>

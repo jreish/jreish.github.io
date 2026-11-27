@@ -1,0 +1,37 @@
+{{ define "main" }}
+<section class="wrap page-top">
+  <h1 class="display">About.</h1>
+  <span class="mono muted">Background</span>
+</section>
+<section class="wrap split about-body">
+  <div class="split-side">
+    {{ partial "photo.html" (dict "src" .Params.photo "alt" (printf "Photo of %s" site.Params.name)) }}
+  </div>
+  <div class="split-main">
+    <div class="prose prose--big">{{ .Content }}</div>
+    <div class="facts">
+      {{ with .Params.focus }}<div><span class="mono muted">Focus</span><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul></div>{{ end }}
+      {{ with .Params.toolkit }}<div><span class="mono muted">Toolkit</span><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul></div>{{ end }}
+      {{ with .Params.education }}<div><span class="mono muted">Education</span><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul></div>{{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ define "footer" }}
+<section class="contact" id="resume">
+  <div class="wrap contact-row">
+    <div class="contact-text">
+      <h2 class="display display--md">Let's talk<br>macro.</h2>
+      <p>Open to research roles in macro finance. The quickest way to reach me is email.</p>
+    </div>
+    <div class="contact-links">
+      <a class="contact-btn contact-btn--solid" href="{{ site.Params.resume | relURL }}" download>Download resume (PDF)<span aria-hidden="true">↓</span></a>
+      <a class="contact-btn" href="mailto:{{ site.Params.email }}">{{ site.Params.email }}<span aria-hidden="true">→</span></a>
+      <a class="contact-btn" href="{{ site.Params.linkedin }}">LinkedIn<span aria-hidden="true">→</span></a>
+      <span class="mono small">Resume updated {{ site.Params.resumeUpdated }}</span>
+    </div>
+  </div>
+</section>
+{{ partial "footer.html" . }}
+{{ end }}

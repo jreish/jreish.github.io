@@ -1,0 +1,5 @@
+{{ with .src }}
+  <img class="portrait" src="{{ . | relURL }}" alt="{{ $.alt }}">
+{{ else }}
+  <div class="portrait placeholder" role="img" aria-label="Photo placeholder">[Photo of you]</div>
+{{ end }}

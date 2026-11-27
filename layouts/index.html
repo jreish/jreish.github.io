@@ -1,0 +1,33 @@
+{{ define "main" }}
+<section class="hero wrap">
+  <p class="mono muted">{{ site.Params.kicker }}</p>
+  <h1 class="display">{{ range $i, $l := site.Params.headline }}{{ if $i }}<br>{{ end }}{{ $l }}{{ end }}</h1>
+  <p class="lead">{{ site.Params.intro }}</p>
+  <div class="buttons">
+    <a class="btn btn-accent" href="{{ "posts/" | relURL }}">Read my posts</a>
+    <a class="btn btn-outline" href="{{ site.Params.resume | relURL }}" download>Download resume</a>
+  </div>
+</section>
+
+<div class="wrap"><hr class="rule"></div>
+
+{{ $posts := where site.RegularPages "Section" "posts" }}
+<section class="wrap section">
+  <div class="section-head">
+    <h2 class="h2">Latest</h2>
+    <span class="mono muted">Recent posts</span>
+  </div>
+  {{ with $posts }}
+    {{ partial "featured.html" (index . 0) }}
+    {{ $rest := after 1 (first 4 .) }}
+    {{ with $rest }}
+    <ol class="post-list">
+      {{ range . }}{{ partial "post-row.html" . }}{{ end }}
+    </ol>
+    {{ end }}
+    <a class="mono all-link" href="{{ "posts/" | relURL }}">All posts →</a>
+  {{ else }}
+    <p class="muted">No posts yet.</p>
+  {{ end }}
+</section>
+{{ end }}

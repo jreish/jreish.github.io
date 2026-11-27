@@ -1,0 +1,9 @@
+{{/* Shows a post's chart image. Context: dict "page" and "class". */}}
+{{ $p := .page }}
+{{ with $p.Params.image }}
+  {{ with $p.Resources.Get . }}
+    <img class="{{ $.class }}" src="{{ .RelPermalink }}" alt="{{ $p.Params.imageAlt | default $p.Title }}" loading="lazy">
+  {{ else }}
+    <img class="{{ $.class }}" src="{{ . | relURL }}" alt="{{ $p.Params.imageAlt | default $p.Title }}" loading="lazy">
+  {{ end }}
+{{ end }}
