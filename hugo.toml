@@ -4,12 +4,12 @@
 
 baseURL = "https://example.github.io/"   # set automatically when GitHub publishes
 languageCode = "en-us"
-title = "Justin"
+title = "Justin Reis-Henrie"
 disableKinds = ["taxonomy", "term"]
 
 [params]
-  name        = "Justin"
-  description = "Macro and markets research by Justin: charts and short write-ups on AI, labor and political economy."
+  name        = "Justin Reis-Henrie"
+  description = "Macro and markets research by Justin Reis-Henrie: charts and short write-ups on AI, labor and political economy."
   kicker      = "Macro & markets research · [City]"
   headline    = ["Macro,", "made", "visible."]      # one line per item
   intro       = "I'm Justin. I turn macro data into charts that make an argument — on AI, labor, and political economy."
