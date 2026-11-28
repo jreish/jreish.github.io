@@ -10,7 +10,7 @@ disableKinds = ["taxonomy", "term"]
 [params]
   name        = "Justin Reis-Henrie"
   description = "Macro and markets research by Justin Reis-Henrie: charts and short write-ups on AI, labor and political economy."
-  kicker      = "Macro & markets research · [City]"
+  kicker      = "Macro & markets research · Washington, D.C."
   headline    = ["Macro,", "made", "visible."]      # one line per item
   intro       = "I'm Justin. I turn macro data into charts that make an argument — on AI, labor, and political economy."
 
