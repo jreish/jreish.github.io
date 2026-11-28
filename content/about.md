@@ -4,7 +4,7 @@ layout: about
 url: /about/
 
 # Put your photo in static/images/ and write its name here, e.g. "images/me.jpg"
-photo: ""
+photo: "images/justin.jpg"
 
 focus:
   - "[Rates & monetary policy]"
