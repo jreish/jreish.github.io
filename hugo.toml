@@ -4,15 +4,15 @@
 
 baseURL = "https://example.github.io/"   # set automatically when GitHub publishes
 languageCode = "en-us"
-title = "[Your Name]"
+title = "Justin"
 disableKinds = ["taxonomy", "term"]
 
 [params]
-  name        = "[Your Name]"
-  description = "Macro and markets research by [Your Name]: charts and short write-ups on rates, inflation and the economy."
+  name        = "Justin"
+  description = "Macro and markets research by Justin: charts and short write-ups on AI, labor and political economy."
   kicker      = "Macro & markets research · [City]"
   headline    = ["Macro,", "made", "visible."]      # one line per item
-  intro       = "I'm [Your Name]. I turn macro data into charts that make an argument — on [rates, inflation, FX, central banks]."
+  intro       = "I'm Justin. I turn macro data into charts that make an argument — on AI, labor, and political economy."
 
   email          = "you@email.com"
   linkedin       = "https://www.linkedin.com/in/your-profile"

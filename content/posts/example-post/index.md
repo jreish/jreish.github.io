@@ -4,7 +4,7 @@ date: 2026-11-27
 summary: "A template showing every option. Copy this folder for a new post, then delete it once you've published your first real one."
 # image: chart.png          # the main chart, saved in this same folder
 # imageAlt: "Line chart of core PCE inflation, 2019–2026"
-# caption: "Source: BEA. Chart: [Your Name]."
+# caption: "Source: BEA. Chart: Justin."
 ---
 
 This is the body of the post. Write in normal paragraphs, leaving a blank line between them.
