@@ -19,4 +19,4 @@ education:
   - "[Year]"
 ---
 
-[Two or three sentences: your background (degree, school, current role), the macro questions you find most interesting, and the kind of research team you want to join.]
+[Two or three sentences: your background and the macro questions you find most interesting.]

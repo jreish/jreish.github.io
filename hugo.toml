@@ -12,7 +12,7 @@ disableKinds = ["taxonomy", "term"]
   description = "Macro and markets research by [Your Name]: charts and short write-ups on rates, inflation and the economy."
   kicker      = "Macro & markets research · [City]"
   headline    = ["Macro,", "made", "visible."]      # one line per item
-  intro       = "I'm [Your Name]. I turn macro data into charts that make an argument — on [rates, inflation, FX, central banks]. I'm looking for a research role in macro finance."
+  intro       = "I'm [Your Name]. I turn macro data into charts that make an argument — on [rates, inflation, FX, central banks]."
 
   email          = "you@email.com"
   linkedin       = "https://www.linkedin.com/in/your-profile"
