@@ -9,12 +9,70 @@
   </div>
   <div class="split-main">
     <div class="prose prose--big">{{ .Content }}</div>
-    <div class="facts">
-      {{ with .Params.focus }}<div><span class="mono muted">Focus</span><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul></div>{{ end }}
-      {{ with .Params.toolkit }}<div><span class="mono muted">Toolkit</span><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul></div>{{ end }}
-      {{ with .Params.education }}<div><span class="mono muted">Education</span><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul></div>{{ end }}
+    <a class="btn btn-outline resume-dl" href="{{ site.Params.resume | relURL }}" download>Download resume (PDF) ↓</a>
+  </div>
+</section>
+
+<div class="wrap"><hr class="rule"></div>
+
+<section class="wrap section resume" id="cv" aria-labelledby="cv-title">
+  <div class="section-head">
+    <h2 class="h2" id="cv-title">Resume</h2>
+    <a class="mono" href="{{ site.Params.resume | relURL }}" download>PDF ↓</a>
+  </div>
+
+  {{ with .Params.profile }}
+  <div class="cv-block">
+    <h3 class="cv-label mono muted">Summary</h3>
+    <ul class="cv-bullets cv-main">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+  </div>
+  {{ end }}
+
+  {{ with .Params.experience }}
+  <div class="cv-block">
+    <h3 class="cv-label mono muted">Experience</h3>
+    <div class="cv-main">
+      {{ range . }}
+      <article class="cv-job">
+        <div class="cv-job-head">
+          <div>
+            <h4 class="cv-org">{{ .org }}</h4>
+            <p class="cv-role">{{ .role }}</p>
+          </div>
+          <p class="cv-meta mono muted">{{ .dates }}{{ with .place }}<br>{{ . }}{{ end }}</p>
+        </div>
+        {{ with .bullets }}<ul class="cv-bullets">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+      </article>
+      {{ end }}
     </div>
   </div>
+  {{ end }}
+
+  {{ with .Params.education }}
+  <div class="cv-block">
+    <h3 class="cv-label mono muted">Education</h3>
+    <div class="cv-main">
+      {{ range . }}
+      <div class="cv-job-head cv-row">
+        <div>
+          <h4 class="cv-org">{{ .school }}</h4>
+          <p class="cv-role">{{ .degree }}</p>
+        </div>
+        <p class="cv-meta mono muted">{{ .year }}{{ with .place }}<br>{{ . }}{{ end }}</p>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+  {{ end }}
+
+  {{ with .Params.skills }}
+  <div class="cv-block">
+    <h3 class="cv-label mono muted">Skills</h3>
+    <dl class="cv-main cv-skills">
+      {{ range . }}<div><dt>{{ .label }}</dt><dd>{{ .items }}</dd></div>{{ end }}
+    </dl>
+  </div>
+  {{ end }}
 </section>
 {{ end }}
 
