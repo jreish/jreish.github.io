@@ -2,7 +2,7 @@
   <div class="wrap footer-row">
     <span>© {{ now.Year }} {{ site.Params.name }}</span>
     <span class="footer-links">
-      <a href="mailto:{{ site.Params.email }}">Email</a>
+      {{ with site.Params.email }}<a href="mailto:{{ . }}">Email</a>{{ end }}
       <a href="{{ site.Params.linkedin }}">LinkedIn</a>
       <a href="{{ "index.xml" | relURL }}">RSS</a>
     </span>

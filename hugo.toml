@@ -14,7 +14,7 @@ disableKinds = ["taxonomy", "term"]
   headline    = ["Macro,", "made", "visible."]      # one line per item
   intro       = "I'm Justin. I turn macro data into charts that make an argument — on AI, labor, and political economy."
 
-  email          = "justinreishenrie@gmail.com"
+  email          = ""                              # leave empty to hide email everywhere
   linkedin       = "https://www.linkedin.com/in/justin-reis-henrie/"
   resume         = "resume.pdf"                  # put the file in static/
   resumeUpdated  = "December 2026"
