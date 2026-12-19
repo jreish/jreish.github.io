@@ -12,19 +12,15 @@
 <div class="wrap"><hr class="rule"></div>
 
 {{ $posts := where site.RegularPages "Section" "posts" }}
-{{ $featured := where $posts "Params.featured" true }}
-{{/* Featured posts, newest first: the first gets the big picture, up to 4 more are listed below.
-     Until any post has featured: true, the newest posts are shown instead. */}}
-{{ $show := $featured }}{{ $label := "Featured" }}{{ $sub := "Selected posts" }}
-{{ if not $featured }}{{ $show = $posts }}{{ $label = "Latest" }}{{ $sub = "Recent posts" }}{{ end }}
 <section class="wrap section">
   <div class="section-head">
-    <h2 class="h2">{{ $label }}</h2>
-    <span class="mono muted">{{ $sub }}</span>
+    <h2 class="h2">Latest</h2>
+    <span class="mono muted">Recent posts</span>
   </div>
-  {{ with $show }}
-    {{ partial "featured.html" (dict "page" (index . 0) "label" $label) }}
-    {{ with after 1 (first 5 .) }}
+  {{ with $posts }}
+    {{ partial "featured.html" (index . 0) }}
+    {{ $rest := after 1 (first 4 .) }}
+    {{ with $rest }}
     <ol class="post-list">
       {{ range . }}{{ partial "post-row.html" . }}{{ end }}
     </ol>
