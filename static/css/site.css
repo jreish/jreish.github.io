@@ -96,19 +96,6 @@ img { max-width: 100%; display: block; }
 .featured-body a.mono { padding: 12px 0; }
 .featured-title { font-family: var(--display); font-weight: 700; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.1; letter-spacing: -.02em; text-decoration: none; }
 
-.featured-section { padding-bottom: 80px; }
-.fcard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 32px; }
-.fcard { display: flex; flex-direction: column; gap: 16px; }
-.fcard-media { display: block; text-decoration: none; }
-.fcard-img, .fcard-noimg { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); background: #fff; display: block; transition: transform .2s ease; }
-.fcard-noimg { display: flex; align-items: flex-end; padding: 18px; background: var(--ink); color: var(--paper); border-color: var(--ink); font-size: 13px; }
-.fcard-media:hover .fcard-img, .fcard-media:hover .fcard-noimg { transform: translateY(-3px); }
-.fcard-body { display: flex; flex-direction: column; gap: 8px; }
-.fcard-body time { font-size: 13px; }
-.fcard-title { font-family: var(--display); font-weight: 700; font-size: 23px; line-height: 1.2; letter-spacing: -.01em; text-decoration: none; }
-.fcard-body p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--text); }
-@media (prefers-reduced-motion: reduce) { .fcard-img, .fcard-noimg { transition: none; } }
-
 .post-list { list-style: none; margin: 0; padding: 0; }
 .post-row { border-top: 1px solid var(--line); padding: 24px 0; display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: baseline; }
 .post-row time { flex: 0 0 140px; font-size: 13px; }

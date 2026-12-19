@@ -12,19 +12,6 @@
 <div class="wrap"><hr class="rule"></div>
 
 {{ $posts := where site.RegularPages "Section" "posts" }}
-{{ $featured := where $posts "Params.featured" true }}
-{{ with $featured }}
-<section class="wrap section featured-section" aria-labelledby="featured-title">
-  <div class="section-head">
-    <h2 class="h2" id="featured-title">Featured</h2>
-    <span class="mono muted">Selected work</span>
-  </div>
-  <div class="fcard-grid">
-    {{ range first 3 . }}{{ partial "feature-card.html" . }}{{ end }}
-  </div>
-</section>
-<div class="wrap"><hr class="rule"></div>
-{{ end }}
 <section class="wrap section">
   <div class="section-head">
     <h2 class="h2">Latest</h2>
