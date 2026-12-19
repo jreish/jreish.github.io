@@ -58,6 +58,37 @@ skills:
     items: "R (tidyverse, ggplot2, shiny, fredr), Python, Stata, SQL, Tableau, Excel"
   - label: "Methods"
     items: "Reproducible Workflows, API Data Extraction, Econometrics, LLM Integration, Literature Reviews, Version Control"
+
+# ── Favorite tabletop RPGs (grid at the bottom of this page) ─────────
+# Images live in static/images/rpg/. Add, remove or reorder entries freely.
+rpgs:
+  - title: "Dolmenwood"
+    by: "Campaign map · Necrotic Gnome"
+    image: "images/rpg/01-dolmenwood-map.jpg"
+  - title: "[Poster title]"
+    by: "[Publisher or artist]"
+    image: "images/rpg/02-poster.jpg"
+  - title: "Wages of Sin"
+    by: "Mothership · Tuesday Knight Games"
+    image: "images/rpg/03-wages-of-sin.jpg"
+  - title: "Outcast Silver Raiders: The Mythic North"
+    by: "Isaac Vanduyn, Kim Diaz Holm, Lex Rocket"
+    image: "images/rpg/04-mythic-north.jpg"
+  - title: "Mythic Bastionland"
+    by: "Chris McDowall"
+    image: "images/rpg/05-mythic-bastionland.jpg"
+  - title: "Dolmenwood Player's Book"
+    by: "Necrotic Gnome"
+    image: "images/rpg/06-dolmenwood-players-book.jpg"
+  - title: "Into the Odd"
+    by: "Chris McDowall · Johan Nohr"
+    image: "images/rpg/07-into-the-odd.jpg"
+  - title: "[Book title]"
+    by: "[Author or publisher]"
+    image: "images/rpg/08-tree-book.jpg"
+  - title: "Castle Xyntillan"
+    by: "Gabor Lux"
+    image: "images/rpg/09-castle-xyntillan.jpg"
 ---
 
 [Two or three sentences: your background and the macro questions you find most interesting.]

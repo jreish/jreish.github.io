@@ -74,6 +74,29 @@
   </div>
   {{ end }}
 </section>
+
+{{ with .Params.rpgs }}
+<div class="wrap"><hr class="rule"></div>
+<section class="wrap section" aria-labelledby="rpg-title">
+  <div class="section-head">
+    <h2 class="h2" id="rpg-title">Favorite tabletop RPGs</h2>
+    <span class="mono muted">Off the clock</span>
+  </div>
+  <ul class="shelf">
+    {{ range . }}
+    <li>
+      <figure>
+        <div class="shelf-frame"><img src="{{ .image | relURL }}" alt="{{ .title }}{{ with .by }}, {{ . }}{{ end }}" loading="lazy"></div>
+        <figcaption>
+          <span class="shelf-title">{{ .title }}</span>
+          {{ with .by }}<span class="mono muted">{{ . }}</span>{{ end }}
+        </figcaption>
+      </figure>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
 {{ end }}
 
 {{ define "footer" }}
