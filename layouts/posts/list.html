@@ -5,7 +5,7 @@
 </section>
 <section class="wrap section section--tight">
   {{ with .Pages }}
-    {{ partial "featured.html" (index . 0) }}
+    {{ partial "featured.html" (dict "page" (index . 0) "label" "Latest") }}
     {{ with after 1 . }}
     <ol class="post-list">
       {{ range . }}{{ partial "post-row.html" . }}{{ end }}
