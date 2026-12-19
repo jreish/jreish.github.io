@@ -34,6 +34,7 @@ That's it. Your post appears at the top of the homepage and the Posts page withi
 To watch progress, open the **Actions** tab: a green check means the site is live.
 
 **Tips**
+- **Feature a post on the homepage:** add the line `featured: true` between the `---` lines. The three newest featured posts show as cards in the Featured section. Remove the line to un-feature it. If no posts are featured, the section is hidden.
 - The newest `date` is always the featured post. A date in the future won't show until that day.
 - No chart? Just leave out the `image`, `imageAlt` and `caption` lines.
 - More charts inside the text: upload them to the same folder and write `![What the chart shows](second-chart.png)`.
