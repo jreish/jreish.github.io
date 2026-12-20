@@ -50,7 +50,9 @@ To watch progress, open the **Actions** tab: a green check means the site is liv
 |---|---|
 | Your name, headline, intro, email, LinkedIn, accent color | `hugo.toml` |
 | About page (bio, focus, toolkit, education, photo) | `content/about.md` |
-| Personal page (intro, interests, photos, books) | `content/personal.md` |
+| Personal page (intro, optional photo) | `content/personal/_index.md` |
+| A panel on the Personal page (TTRPGs, Podcasts, Books, Photos) | its file in `content/personal/` |
+| Add a panel | Copy a file in `content/personal/`, rename it, and change its `title`, `weight` (position), `summary` and `image` |
 | Your resume | Upload a new `static/resume.pdf` (same name replaces the old one) |
 | Your photos | Upload to `static/images/`, then write `images/your-file.jpg` in the page's `photo:` line |
 

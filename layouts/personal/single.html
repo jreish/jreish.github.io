@@ -1,0 +1,51 @@
+{{ define "main" }}
+<section class="wrap page-top">
+  <a class="mono back-link" href="{{ "personal/" | relURL }}">← Personal</a>
+  <h1 class="display">{{ .Title }}.</h1>
+  {{ with .Params.summary }}<p class="mono muted">{{ . }}</p>{{ end }}
+</section>
+
+<section class="wrap section section--tight">
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+
+  {{ with .Params.rpgs }}
+  <ul class="shelf">
+    {{ range . }}
+    <li>
+      <figure>
+        <div class="shelf-frame"><img src="{{ .image | relURL }}" alt="{{ .title }}{{ with .by }}, {{ . }}{{ end }}" loading="lazy"></div>
+        <figcaption>
+          <span class="shelf-title">{{ .title }}</span>
+          {{ with .by }}<span class="mono muted">{{ . }}</span>{{ end }}
+        </figcaption>
+      </figure>
+    </li>
+    {{ end }}
+  </ul>
+  {{ end }}
+
+  {{ with .Params.photos }}
+  <div class="photo-grid">
+    {{ range . }}
+    {{ $cap := .caption | default "Photo" }}
+    <figure>
+      {{ with .src }}<img src="{{ . | relURL }}" alt="{{ $cap }}" loading="lazy">{{ else }}<div class="placeholder">[Photo]</div>{{ end }}
+      {{ with .caption }}<figcaption class="mono muted">{{ . }}</figcaption>{{ end }}
+    </figure>
+    {{ end }}
+  </div>
+  {{ end }}
+
+  {{ with .Params.podcasts }}
+  <ul class="books">
+    {{ range . }}<li>{{ if .link }}<a class="book-title" href="{{ .link }}">{{ .title }} <span class="accent" aria-hidden="true">↗</span></a>{{ else }}<span class="book-title">{{ .title }}</span>{{ end }}<span class="mono muted">{{ .by }}</span></li>{{ end }}
+  </ul>
+  {{ end }}
+
+  {{ with .Params.books }}
+  <ul class="books">
+    {{ range . }}<li><span class="book-title">{{ .title }}</span><span class="mono muted">{{ .author }}</span></li>{{ end }}
+  </ul>
+  {{ end }}
+</section>
+{{ end }}

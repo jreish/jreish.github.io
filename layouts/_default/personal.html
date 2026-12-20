@@ -5,55 +5,28 @@
     <h1 class="display">Personal.</h1>
     <div class="prose prose--big">{{ .Content }}</div>
   </div>
-  {{ partial "photo.html" (dict "src" .Params.photo "alt" (printf "Photo of %s" site.Params.name)) }}
+  {{ if .Params.photo }}{{ partial "photo.html" (dict "src" .Params.photo "alt" (printf "Photo of %s" site.Params.name)) }}{{ end }}
 </section>
 
 <div class="wrap"><hr class="rule"></div>
 
-{{ with .Params.interests }}
-<section class="wrap section split">
-  <div class="split-side">
-    <h2 class="h2">Interests</h2>
-    <span class="mono muted">01 — What I'm into</span>
-  </div>
-  <ol class="split-main numbered">
-    {{ range $i, $it := . }}
+{{ $pages := .RegularPages.ByWeight }}
+<section class="wrap section" aria-label="Interests">
+  <ul class="panels">
+    {{ range $pages }}
     <li>
-      <span class="mono accent">{{ printf "%02d" (add $i 1) }}</span>
-      <div><h3>{{ $it.name }}</h3>{{ with $it.text }}<p>{{ . }}</p>{{ end }}</div>
+      <a class="panel{{ if .Params.image }} panel--image{{ end }}" href="{{ .RelPermalink }}">
+        {{ with .Params.image }}<img src="{{ . | relURL }}" alt="" loading="lazy">{{ end }}
+        <span class="panel-text">
+          <span class="panel-title">{{ .Title }}</span>
+          {{ with .Params.summary }}<span class="panel-sub">{{ . }}</span>{{ end }}
+        </span>
+      </a>
     </li>
     {{ end }}
-  </ol>
-</section>
-{{ end }}
-
-{{ with .Params.photos }}
-<section class="wrap section">
-  <div class="section-head">
-    <h2 class="h2">Photos</h2>
-    <span class="mono muted">02 — Places &amp; things</span>
-  </div>
-  <div class="photo-grid">
-    {{ range . }}
-    {{ $cap := .caption | default "Photo" }}
-    <figure>
-      {{ with .src }}<img src="{{ . | relURL }}" alt="{{ $cap }}" loading="lazy">{{ else }}<div class="placeholder">[Photo]</div>{{ end }}
-      {{ with .caption }}<figcaption class="mono muted">{{ . }}</figcaption>{{ end }}
-    </figure>
+    {{ range seq (sub (.Params.panels | default 0) (len $pages)) }}
+    {{ if gt . 0 }}<li><div class="panel placeholder">[Panel]</div></li>{{ end }}
     {{ end }}
-  </div>
-</section>
-{{ end }}
-
-{{ with .Params.books }}
-<section class="wrap section split">
-  <div class="split-side">
-    <h2 class="h2">Reading</h2>
-    <span class="mono muted">03 — On my shelf</span>
-  </div>
-  <ul class="split-main books">
-    {{ range . }}<li><span class="book-title">{{ .title }}</span><span class="mono muted">{{ .author }}</span></li>{{ end }}
   </ul>
 </section>
-{{ end }}
 {{ end }}
