@@ -30,11 +30,12 @@ Every time you save a change on github.com, the site rebuilds itself and goes li
 5. Click **Commit changes**.
 6. Open your new folder (**content → posts → core-inflation**), click **Add file → Upload files**, and drag in `chart.png` (any other charts for the post go here too). Click **Commit changes**.
 
-That's it. Your post appears at the top of the homepage and the Posts page within about 2–5 minutes.
+That's it. Your post appears at the top of the Posts page within about 2–5 minutes. To put it on the homepage too, make it the Featured post (see the first tip).
 To watch progress, open the **Actions** tab: a green check means the site is live.
 
 **Tips**
-- The newest `date` is always the featured post. A date in the future won't show until that day.
+- **Featured post on the homepage:** add the line `featured: true` between the `---` lines of the post you want there. It stays when you publish newer posts. To feature a different one, move the line to that post. If several posts have it, the newest of them shows; if none do, your newest post shows.
+- The Posts page lists everything newest first, with the newest shown big. A date in the future won't show until that day.
 - No chart? Just leave out the `image`, `imageAlt` and `caption` lines.
 - More charts inside the text: upload them to the same folder and write `![What the chart shows](second-chart.png)`.
 - Formatting: `**bold**`, `*italic*`, `## Heading`, `> quote`, `[link text](https://...)`.

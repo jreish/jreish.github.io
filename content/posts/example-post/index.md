@@ -2,8 +2,9 @@
 title: "Example post: how to publish on this site"
 date: 2026-11-27
 summary: "A template showing every option. Copy this folder for a new post, then delete it once you've published your first real one."
-# image: chart.png          # the main chart, saved in this same folder
-# imageAlt: "Line chart of core PCE inflation, 2019–2026"
+# featured: true          # remove the # to pin this post to the homepage's Featured spot
+image: chart.png            # the main chart, saved in this same folder (this one is a placeholder: replace it)
+imageAlt: "Placeholder where a chart will go"   # describe your chart, e.g. "Line chart of core PCE inflation, 2019–2026"
 # caption: "Source: BEA. Chart: Justin."
 ---
 
@@ -17,6 +18,6 @@ Use **bold** for emphasis and [links like this](https://fred.stlouisfed.org). Qu
 
 To add another chart inside the post, put the image in this folder and write:
 
-![Short description of the chart](second-chart.png)
+`![Short description of the chart](second-chart.png)`
 
 To embed an interactive chart (Datawrapper, Flourish, Plotly, Observable), paste its embed code on its own line.

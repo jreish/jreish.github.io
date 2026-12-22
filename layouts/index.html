@@ -12,19 +12,16 @@
 <div class="wrap"><hr class="rule"></div>
 
 {{ $posts := where site.RegularPages "Section" "posts" }}
+{{/* Featured: one post that stays put. Pin it by adding `featured: true` to that post's settings.
+     If several posts have it, the newest of them shows; if none do, the newest post shows. */}}
 <section class="wrap section">
   <div class="section-head">
-    <h2 class="h2">Latest</h2>
-    <span class="mono muted">Recent posts</span>
+    <h2 class="h2">Featured</h2>
   </div>
   {{ with $posts }}
-    {{ partial "featured.html" (index . 0) }}
-    {{ $rest := after 1 (first 4 .) }}
-    {{ with $rest }}
-    <ol class="post-list">
-      {{ range . }}{{ partial "post-row.html" . }}{{ end }}
-    </ol>
-    {{ end }}
+    {{ $pick := index . 0 }}
+    {{ with where . "Params.featured" true }}{{ $pick = index . 0 }}{{ end }}
+    {{ partial "featured.html" (dict "page" $pick "label" "Featured") }}
     <a class="mono all-link" href="{{ "posts/" | relURL }}">All posts →</a>
   {{ else }}
     <p class="muted">No posts yet.</p>
