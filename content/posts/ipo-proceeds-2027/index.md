@@ -10,9 +10,11 @@ imageAlt: "Scatter plot of aggregate annual IPO proceeds vs. next-year S&P 500 r
 
 Initial Public Offerings (IPOs) will raise a record $230 billion in 2026. Shareholders of SpaceX, Anthropic and others can cash out and sell their shares in the public markets; however, that same selling could spell short-term catastrophe for markets more broadly. Historically, years with high IPO proceeds precede negative returns in the S&P 500.
 
-- 1999: $130B raised -> -9.1% 2000 S&P 500 Return
-- 2000: $126B raised -> -11.9% 2001 S&P 500 Return
-- 2021: $147B raised  -> -18.1% 2022 S&P 500 Return
+1999: $130B raised -> -9.1% 2000 S&P 500 Return
+
+2000: $126B raised -> -11.9% 2001 S&P 500 Return
+
+2021: $147B raised  -> -18.1% 2022 S&P 500 Return
 
 Chat, are we cooked? Maybe. The reason boils down to supply and demand: IPOs increase the supply of shares in the stock market. If this increase in supply outpaces any decreases in supply (companies being delisted, acquired, etc.), then supply increases in the aggregate. All else equal (i.e., demand for stocks stays the same), an increase in supply corresponds with a decrease in price. 
 
