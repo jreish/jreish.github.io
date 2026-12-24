@@ -1,11 +1,11 @@
 ---
 title: "IPO Proceeds Predict Poor 2027 Returns"
-date: 2026-11-27
+date: 2026-12-22
 summary: "2026 has had a record number of dollars raised through IPOs. This is negatively correlated with next-year S&P 500 returns."
 featured: true          # remove the # to pin this post to the homepage's Featured spot
 image: ipo_proceeds_vs_nextyear_sp500_anthropic_spcx_ytd_2026.png            # the main chart, saved in this same folder (this one is a placeholder: replace it)
 imageAlt: "Scatter plot of aggregate annual IPO proceeds vs. next-year S&P 500 return, 1999–2026, with a downward-sloping trend line and 1999, 2000, and 2021 highlighted as high-proceeds, negative-return years"
-# caption: "Source: BEA. Chart: Justin."
+caption: "Source: Jay Ritter's IPO data. Chart: Justin."
 ---
 
 Initial Public Offerings (IPOs) will raise a record $230 billion in 2026. Shareholders of SpaceX, Anthropic and others can cash out and sell their shares in the public markets; however, that same selling could spell short-term catastrophe for markets more broadly. Historically, years with high IPO proceeds precede negative returns in the S&P 500.
