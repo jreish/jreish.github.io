@@ -17,6 +17,7 @@
         <figcaption>
           <span class="shelf-title">{{ .title }}</span>
           {{ with .by }}<span class="mono muted">{{ . }}</span>{{ end }}
+          {{ with .blurb }}<div class="shelf-blurb">{{ . | markdownify }}</div>{{ end }}
         </figcaption>
       </figure>
     </li>
@@ -37,14 +38,14 @@
   {{ end }}
 
   {{ with .Params.podcasts }}
-  <ul class="books">
-    {{ range . }}<li>{{ if .link }}<a class="book-title" href="{{ .link }}">{{ .title }} <span class="accent" aria-hidden="true">↗</span></a>{{ else }}<span class="book-title">{{ .title }}</span>{{ end }}<span class="mono muted">{{ .by }}</span></li>{{ end }}
+  <ul class="notes">
+    {{ range $i, $e := . }}{{ partial "note.html" (dict "item" $e "i" $i "shape" "square" "by" $e.by) }}{{ end }}
   </ul>
   {{ end }}
 
   {{ with .Params.books }}
-  <ul class="books">
-    {{ range . }}<li><span class="book-title">{{ .title }}</span><span class="mono muted">{{ .author }}</span></li>{{ end }}
+  <ul class="notes">
+    {{ range $i, $e := . }}{{ partial "note.html" (dict "item" $e "i" $i "shape" "book" "by" $e.author) }}{{ end }}
   </ul>
   {{ end }}
 </section>

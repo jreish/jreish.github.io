@@ -1,0 +1,13 @@
+{{/* One podcast or book: its picture (or a colored tile with its name), title, by-line and optional blurb. */}}
+{{ $it := .item }}{{ $i := .i }}{{ $shape := .shape }}{{ $by := .by }}
+{{ $short := index (split $it.title ":") 0 }}
+<li class="note">
+  {{ if $it.link }}<a class="note-pic note-pic--{{ $shape }}" href="{{ $it.link }}" tabindex="-1" aria-hidden="true">{{ else }}<div class="note-pic note-pic--{{ $shape }}" aria-hidden="true">{{ end }}
+    {{ with $it.image }}<img src="{{ . | relURL }}" alt="" loading="lazy">{{ else }}<span class="cover-tile tile-{{ add (mod $i 5) 1 }}"><span class="cover-tile-title">{{ $short }}</span></span>{{ end }}
+  {{ if $it.link }}</a>{{ else }}</div>{{ end }}
+  <div class="note-body">
+    {{ if $it.link }}<a class="book-title" href="{{ $it.link }}">{{ $it.title }} <span class="accent" aria-hidden="true">↗</span></a>{{ else }}<span class="book-title">{{ $it.title }}</span>{{ end }}
+    {{ with $by }}<span class="mono muted">{{ . }}</span>{{ end }}
+    {{ with $it.blurb }}<div class="note-blurb">{{ . | markdownify }}</div>{{ end }}
+  </div>
+</li>
