@@ -52,7 +52,7 @@ To watch progress, open the **Actions** tab: a green check means the site is liv
 | Your name, headline, intro, email, LinkedIn, accent color | `hugo.toml` |
 | About page (bio, focus, toolkit, education, photo) | `content/about.md` |
 | Personal page (intro, optional photo) | `content/personal/_index.md` |
-| A panel on the Personal page (TTRPGs, Podcasts, Books, Photos) | its file in `content/personal/` |
+| A panel on the Personal page (TTRPGs, Podcasts, Books; Photos is hidden for now) | its file in `content/personal/` |
 | A picture or blurb for a podcast, book or game (pictures default to the official artwork and covers) | that item in `content/personal/podcasts.md`, `books.md` or `ttrpgs.md` (how-to at the top of each file) |
 | Add a panel | Copy a file in `content/personal/`, rename it, and change its `title`, `weight` (position), `summary` and `image` |
 | Your resume | Upload a new `static/resume.pdf` (same name replaces the old one) |

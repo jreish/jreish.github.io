@@ -2,7 +2,7 @@
 title: Books
 weight: 3
 summary: "On my shelf."
-image: ""
+image: ""            # picture on the panel; leave empty to use the first picture on this page
 credit: "Covers from [Open Library](https://openlibrary.org)"   # small line under the grid
 
 # Add, remove or reorder freely.
@@ -39,10 +39,6 @@ books:
   - title: "A Knight of the Seven Kingdoms"
     author: "George R. R. Martin"
     image: "https://covers.openlibrary.org/b/id/11445490-L.jpg"
-    blurb: ""
-  - title: "Eragon"
-    author: "Christopher Paolini"
-    image: "https://covers.openlibrary.org/b/id/232567-L.jpg"
     blurb: ""
   - title: "Debt: The First 5,000 Years"
     author: "David Graeber"

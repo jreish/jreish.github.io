@@ -2,7 +2,7 @@
 title: TTRPGs
 weight: 1            # position in the panel grid (1 = first)
 summary: "The tabletop games on my shelf."
-image: "images/rpg/01-dolmenwood-map.jpg"   # picture on the panel
+image: ""            # picture on the panel; leave empty to use the first picture on this page
 
 # Pictures live in static/images/rpg/. Add, remove or reorder entries freely.
 # blurb: a line or two under the picture. Write it between the quotes; leave it empty ("") to show none.

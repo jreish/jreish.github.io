@@ -14,9 +14,15 @@
 <section class="wrap section" aria-label="Interests">
   <ul class="panels">
     {{ range $pages }}
+    {{/* Panel picture: the page's own "image" if set, otherwise the first picture on that page. */}}
+    {{ $img := .Params.image }}
+    {{ if not $img }}{{ with .Params.rpgs }}{{ $img = (index . 0).image }}{{ end }}{{ end }}
+    {{ if not $img }}{{ with .Params.podcasts }}{{ $img = (index . 0).image }}{{ end }}{{ end }}
+    {{ if not $img }}{{ with .Params.books }}{{ $img = (index . 0).image }}{{ end }}{{ end }}
+    {{ if not $img }}{{ with .Params.photos }}{{ $img = (index . 0).src }}{{ end }}{{ end }}
     <li>
-      <a class="panel{{ if .Params.image }} panel--image{{ end }}" href="{{ .RelPermalink }}">
-        {{ with .Params.image }}<img src="{{ . | relURL }}" alt="" loading="lazy">{{ end }}
+      <a class="panel{{ if $img }} panel--image{{ end }}" href="{{ .RelPermalink }}">
+        {{ with $img }}<img src="{{ . | relURL }}" alt="" loading="lazy">{{ end }}
         <span class="panel-text">
           <span class="panel-title">{{ .Title }}</span>
           {{ with .Params.summary }}<span class="panel-sub">{{ . }}</span>{{ end }}

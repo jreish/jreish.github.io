@@ -2,7 +2,7 @@
 title: Podcasts
 weight: 2
 summary: "What I listen to."
-image: ""            # picture on the panel; leave empty for a plain one
+image: ""            # picture on the panel; leave empty to use the first picture on this page
 credit: "Artwork from [Apple Podcasts](https://podcasts.apple.com)"   # small line under the grid
 
 # Add, remove or reorder freely. "link" is optional.
