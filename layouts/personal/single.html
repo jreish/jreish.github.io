@@ -10,18 +10,7 @@
 
   {{ with .Params.rpgs }}
   <ul class="shelf">
-    {{ range . }}
-    <li>
-      <figure>
-        <div class="shelf-frame"><img src="{{ .image | relURL }}" alt="{{ .title }}{{ with .by }}, {{ . }}{{ end }}" loading="lazy"></div>
-        <figcaption>
-          <span class="shelf-title">{{ .title }}</span>
-          {{ with .by }}<span class="mono muted">{{ . }}</span>{{ end }}
-          {{ with .blurb }}<div class="shelf-blurb">{{ . | markdownify }}</div>{{ end }}
-        </figcaption>
-      </figure>
-    </li>
-    {{ end }}
+    {{ range $i, $e := . }}{{ partial "shelf-item.html" (dict "item" $e "i" $i "by" $e.by) }}{{ end }}
   </ul>
   {{ end }}
 
@@ -38,15 +27,17 @@
   {{ end }}
 
   {{ with .Params.podcasts }}
-  <ul class="notes">
-    {{ range $i, $e := . }}{{ partial "note.html" (dict "item" $e "i" $i "shape" "square" "by" $e.by) }}{{ end }}
+  <ul class="shelf shelf--square">
+    {{ range $i, $e := . }}{{ partial "shelf-item.html" (dict "item" $e "i" $i "by" $e.by) }}{{ end }}
   </ul>
   {{ end }}
 
   {{ with .Params.books }}
-  <ul class="notes">
-    {{ range $i, $e := . }}{{ partial "note.html" (dict "item" $e "i" $i "shape" "book" "by" $e.author) }}{{ end }}
+  <ul class="shelf">
+    {{ range $i, $e := . }}{{ partial "shelf-item.html" (dict "item" $e "i" $i "by" $e.author) }}{{ end }}
   </ul>
   {{ end }}
+
+  {{ with .Params.credit }}<p class="mono muted page-credit">{{ . | markdownify }}</p>{{ end }}
 </section>
 {{ end }}

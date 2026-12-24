@@ -1,0 +1,16 @@
+{{/* One item on a shelf grid (games, podcasts, books): its picture (or a colored tile with its name),
+     title, by-line and optional blurb. A "link" makes the picture and title clickable. */}}
+{{ $it := .item }}{{ $i := .i }}{{ $by := .by }}
+{{ $short := index (split $it.title ":") 0 }}
+<li>
+  <figure>
+    {{ if $it.link }}<a class="shelf-frame" href="{{ $it.link }}" tabindex="-1" aria-hidden="true">{{ else }}<div class="shelf-frame">{{ end }}
+      {{ with $it.image }}<img src="{{ . | relURL }}" alt="{{ $it.title }}{{ with $by }}, {{ . }}{{ end }}" loading="lazy">{{ else }}<span class="cover-tile tile-{{ add (mod $i 5) 1 }}"><span class="cover-tile-title">{{ $short }}</span></span>{{ end }}
+    {{ if $it.link }}</a>{{ else }}</div>{{ end }}
+    <figcaption>
+      {{ if $it.link }}<a class="shelf-title" href="{{ $it.link }}">{{ $it.title }} <span class="accent" aria-hidden="true">↗</span></a>{{ else }}<span class="shelf-title">{{ $it.title }}</span>{{ end }}
+      {{ with $by }}<span class="mono muted">{{ . }}</span>{{ end }}
+      {{ with $it.blurb }}<div class="shelf-blurb">{{ . | markdownify }}</div>{{ end }}
+    </figcaption>
+  </figure>
+</li>
