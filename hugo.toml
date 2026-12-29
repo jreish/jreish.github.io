@@ -12,7 +12,7 @@ disableKinds = ["taxonomy", "term"]
   description = "Macro and markets research by Justin Reis-Henrie: charts and short write-ups on AI, labor and political economy."
   kicker      = "Macro & markets research · Washington, D.C."
   headline    = ["Political Economy:", "Visualized."]      # one line per item
-  intro       = "I'm Justin. Here I post my musings on macro, markets, and more."
+  intro       = "Hi, I'm Justin. Here you'll find my musings on macro, markets, and more."
 
   email          = ""                              # leave empty to hide email everywhere
   linkedin       = "https://www.linkedin.com/in/justin-reis-henrie/"
