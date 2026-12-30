@@ -10,4 +10,4 @@ photo: ""            # e.g. "images/me.jpg"; leave empty for no picture
 panels: 0
 ---
 
-[A few relaxed sentences about you away from the charts: where you're from, what you do on weekends, what you're into lately.]
+In my free time I enjoy reading (TTRPGs, political economy, and fantasy) and listening to podcasts (finance, politics, and self improvement).
