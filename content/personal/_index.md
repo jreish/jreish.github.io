@@ -10,4 +10,4 @@ photo: ""            # e.g. "images/me.jpg"; leave empty for no picture
 panels: 0
 ---
 
-In my free time I enjoy reading (TTRPGs, political economy, and fantasy) and listening to podcasts (finance, politics, and self improvement).
+In my free time, I enjoy collecting table top roleplaying games, reading, and listening to podcasts.
