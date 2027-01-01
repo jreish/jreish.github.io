@@ -10,4 +10,4 @@ photo: ""            # e.g. "images/me.jpg"; leave empty for no picture
 panels: 0
 ---
 
-In my free time, I enjoy collecting table top roleplaying games, reading, and listening to podcasts.
+In my free time, I enjoy collecting table top roleplaying games, listening to podcasts, and reading.
