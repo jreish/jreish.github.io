@@ -14,6 +14,10 @@ disableKinds = ["taxonomy", "term"]
   headline    = ["Macro: Visualized"]      # one line per item
   intro       = "Here I post my musings on macro, markets, and more."
 
+  # Homepage side panel
+  homeBio     = "Economic research analyst in Washington, D.C. I turn messy macro data into one clear chart."
+  homePhoto   = ""                               # e.g. "images/me.jpg" (file goes in static/images/); leave empty for no photo
+
   email          = ""                              # leave empty to hide email everywhere
   linkedin       = "https://www.linkedin.com/in/justin-reis-henrie/"
   resume         = "resume.pdf"                  # put the file in static/

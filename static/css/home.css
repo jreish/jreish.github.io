@@ -1,0 +1,44 @@
+/* Homepage only. Uses the colors and fonts set in site.css. */
+.home { display: flex; flex-wrap: wrap; align-items: stretch; min-height: 100vh; }
+
+/* Left panel */
+.home-panel { flex: 1 1 340px; min-width: 0; padding: 40px 36px; background: var(--ink); color: var(--paper); display: flex; flex-direction: column; gap: 28px; }
+.home-panel a { color: var(--paper); }
+.home-panel a:focus-visible { outline-color: var(--paper); }
+.home-photo { width: 100%; max-width: 360px; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.home-name { margin: 0; font-family: var(--display); font-weight: 850; font-stretch: 112%; font-size: clamp(2.5rem, 4vw, 3.125rem); line-height: 1; letter-spacing: -.035em; }
+.home-name span { white-space: nowrap; }
+.home-bio { margin: 0; max-width: 34rem; font-size: 19px; }
+.home-panel a.home-btn { background: var(--paper); color: var(--ink); border: 1px solid var(--paper); padding: 13px 22px; }
+.home-panel a.home-btn--outline { background: transparent; color: var(--paper); }
+.home-panel a.home-btn:hover { background: #fff; color: var(--ink); }
+.home-nav { display: flex; flex-direction: column; border-top: 1px solid #5A4A47; padding-top: 16px; }
+.home-nav a { padding: 11px 0; font-family: var(--display); font-weight: 700; font-size: 22px; text-decoration: none; }
+.home-nav a:hover, .home-fine a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.home-fine { margin: auto 0 0; font-size: 14px; color: #C9C2BA; }
+
+/* Right column */
+.home-main { flex: 2.2 1 560px; min-width: 0; padding: 40px 48px 56px; display: flex; flex-direction: column; gap: 48px; }
+.home-main > * { width: 100%; max-width: 960px; }
+.home-main p { margin: 0; color: var(--text); }
+.home-date { font-size: 15px; color: var(--muted); }
+.home-more { font-weight: 600; white-space: nowrap; }
+.home-feature { display: flex; flex-direction: column; gap: 16px; }
+.home-feature-img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.home-feature-title { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.1; letter-spacing: -.02em; }
+.home-feature-title a { text-decoration: none; }
+.home-list-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; margin-bottom: 16px; }
+.home-list-head h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 28px; letter-spacing: -.02em; }
+.home-list { list-style: none; margin: 0; padding: 0; }
+.home-list li { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 18px 0; border-top: 1px solid var(--line); }
+.home-list time { flex: 0 0 130px; }
+.home-list div { flex: 1 1 280px; min-width: 0; }
+.home-list-title { font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.25; text-decoration: none; }
+
+/* Phones */
+@media (max-width: 640px) {
+  .home-panel { padding: 32px 24px; }
+  .home-photo { max-width: 200px; }
+  .home-main { padding: 32px 24px 48px; }
+  .home-nav { flex-direction: row; flex-wrap: wrap; gap: 0 28px; }
+}

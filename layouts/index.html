@@ -1,30 +1,68 @@
 {{ define "main" }}
-<section class="hero wrap">
-  <p class="mono muted">{{ site.Params.kicker }}</p>
-  <h1 class="display">{{ range $i, $l := site.Params.headline }}{{ if $i }}<br>{{ end }}{{ $l }}{{ end }}</h1>
-  {{ with site.Params.intro }}<p class="lead">{{ . }}</p>{{ end }}
-  <div class="buttons">
-    <a class="btn btn-accent" href="{{ "posts/" | relURL }}">Read my posts</a>
-    <a class="btn btn-outline" href="{{ site.Params.resume | relURL }}" download>Download resume</a>
-  </div>
-</section>
+{{/* Homepage: profile panel on the left, featured post and recent posts on the right.
 
-<div class="wrap"><hr class="rule"></div>
+     Optional settings, under [params] in hugo.toml:
+       homePhoto = "images/me.jpg"   # file in static/; leave out to show no photo
+       homeBio   = "One or two sentences."
 
+     Featured: the post with `featured: true` (newest one if several have it, newest post if none do).
+     To keep a post off the homepage, add `unlisted: true` to its settings. */}}
 {{ $posts := where site.RegularPages "Section" "posts" }}
-{{/* Featured: one post that stays put. Pin it by adding `featured: true` to that post's settings.
-     If several posts have it, the newest of them shows; if none do, the newest post shows. */}}
-<section class="wrap section">
-  <div class="section-head">
-    <h2 class="h2">Featured</h2>
+{{ $posts = where $posts "Params.unlisted" "ne" true }}
+<div class="home">
+  <div class="home-panel">
+    {{ with site.Params.homePhoto }}<img class="home-photo" src="{{ . | relURL }}" alt="{{ site.Params.name }}">{{ end }}
+    <h1 class="home-name">{{ range $i, $part := split site.Params.name " " }}{{ if $i }}<br>{{ end }}<span>{{ $part }}</span>{{ end }}</h1>
+    <p class="home-bio">{{ site.Params.homeBio | default "Economic research analyst in Washington, D.C. I turn messy macro data into one clear chart." }}</p>
+    <div class="buttons">
+      <a class="btn home-btn" href="{{ site.Params.resume | relURL }}" download>Download resume</a>
+      {{ with site.Params.linkedin }}<a class="btn home-btn home-btn--outline" href="{{ . }}">LinkedIn</a>{{ end }}
+    </div>
+    <nav class="home-nav" aria-label="Main">
+      <a href="{{ "posts/" | relURL }}">Posts</a>
+      <a href="{{ "about/" | relURL }}">About</a>
+      <a href="{{ "personal/" | relURL }}">Personal</a>
+    </nav>
+    <p class="home-fine">© {{ now.Year }} {{ site.Params.name }}{{ with site.Params.email }} · <a href="mailto:{{ . }}">Email</a>{{ end }} · <a href="{{ "index.xml" | relURL }}">RSS</a></p>
   </div>
-  {{ with $posts }}
-    {{ $pick := index . 0 }}
-    {{ with where . "Params.featured" true }}{{ $pick = index . 0 }}{{ end }}
-    {{ partial "featured.html" (dict "page" $pick "label" "Featured") }}
-    <a class="mono all-link" href="{{ "posts/" | relURL }}">All posts →</a>
-  {{ else }}
-    <p class="muted">No posts yet.</p>
-  {{ end }}
-</section>
+
+  <div class="home-main">
+    {{ if $posts }}
+      {{ $pick := index $posts 0 }}
+      {{ with where $posts "Params.featured" true }}{{ $pick = index . 0 }}{{ end }}
+      <article class="home-feature">
+        {{ with $pick.Params.image }}<a href="{{ $pick.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "post-image.html" (dict "page" $pick "class" "home-feature-img") }}</a>{{ end }}
+        <span class="home-date">Featured post, <time datetime="{{ $pick.Date.Format "2006-01-02" }}">{{ $pick.Date.Format "Jan 2, 2006" }}</time></span>
+        <h2 class="home-feature-title"><a href="{{ $pick.RelPermalink }}">{{ $pick.Title }}</a></h2>
+        <p>{{ with $pick.Params.summary }}{{ . }} {{ end }}<a class="home-more" href="{{ $pick.RelPermalink }}">Read post →</a></p>
+      </article>
+
+      {{ with first 4 (where $posts "RelPermalink" "ne" $pick.RelPermalink) }}
+      <section>
+        <div class="home-list-head">
+          <h2>More posts</h2>
+          <a class="home-more" href="{{ "posts/" | relURL }}">All posts →</a>
+        </div>
+        <ul class="home-list">
+          {{ range . }}
+          <li>
+            <time class="home-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+            <div>
+              <a class="home-list-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+              {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+            </div>
+          </li>
+          {{ end }}
+        </ul>
+      </section>
+      {{ end }}
+    {{ else }}
+      <p>No posts yet.</p>
+    {{ end }}
+  </div>
+</div>
 {{ end }}
+
+{{/* The copyright and RSS link are in the panel, so the homepage has no separate footer.
+     The empty string is needed: Hugo ignores a completely empty block. */}}
+{{ define "footer" }}{{ "" }}{{ end }}
